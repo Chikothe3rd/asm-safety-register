@@ -1,0 +1,8 @@
+{
+  "name": "asm-safety-register",
+  "version": "1.0.0",
+  "description": "Offline-first safety inspections for artisanal and small-scale mining sites",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "python3 -m http.server 8000", "test": "node --test" }
+}

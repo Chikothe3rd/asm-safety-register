@@ -21,12 +21,13 @@ $('form').elements.date.value = today();
 
 function render() {
   const items = [...records].sort(byPriority).map(r => el('li', {},
-    el('div', { className: 'top' }, el('strong', { textContent: r.site }), el('span', { className: `rating ${r.rating.toLowerCase().replace(' ', '-')}`, textContent: `${r.rating} (${r.score}%)` })),
+    el('span', { className: `sign ${r.rating.toLowerCase().replace(' ', '-')}`, ariaHidden: 'true', textContent: `${r.score}%` }),
+    el('strong', { textContent: r.site }),
+    el('p', {}, el('span', { className: 'rating', textContent: r.rating }), `. ${r.followUp < today() ? 'Follow-up overdue since' : 'Follow up by'} ${r.followUp}`),
     el('p', { textContent: [r.district, r.mineral, `inspected ${r.date}`].filter(Boolean).join(', ') }),
-    el('p', { textContent: `${r.followUp < today() ? 'Follow-up overdue since' : 'Follow up by'} ${r.followUp}` }),
     ...(r.failed.length ? [el('p', { textContent: `Not met: ${r.failed.map(id => labels[id] ?? id).join('; ')}` })] : []),
     el('button', { className: 'remove', type: 'button', textContent: 'Delete', ariaLabel: `Delete ${r.site}`, onclick: () => attempt(() => save(records.filter(x => x.id !== r.id))) })));
-  $('list').replaceChildren(...(items.length ? items : [el('li', {}, el('p', { textContent: 'No inspections yet. Save one, or add the examples to see how it works.' }))]));
+  $('list').replaceChildren(...(items.length ? items : [el('li', { className: 'none' }, el('p', { textContent: 'No inspections yet. Save one, or add the examples to see how it works.' }))]));
   $('export').disabled = !records.length;
 }
 function attempt(action) { $('error').textContent = ''; try { action(); return true; } catch (e) { $('error').textContent = e.message; return false; } }

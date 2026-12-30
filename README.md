@@ -4,6 +4,8 @@ An offline-first app for safety inspections at artisanal and small-scale mining 
 
 **Live demo:** https://asm-safety-register-chikoma.vercel.app
 
+![Sites ranked by urgency, each marked with a safety-sign shape](docs/screenshot.png)
+
 ## The problem
 
 Many small mining sites have weak phone signal or none, so an inspection app that needs the internet fails where it matters most. A list of past inspections also doesn't say where to go next.
@@ -13,7 +15,7 @@ Many small mining sites have weak phone signal or none, so an inspection app tha
 - Works without a connection after the first visit
 - Records nine safety checks per site
 - Rates each site Low, Medium, High or Stop work, with a follow-up date
-- Sorts sites by urgency
+- Sorts sites by urgency, and marks each with a safety-sign shape as well as a colour
 - Exports to CSV for Excel
 
 ## How the rating works

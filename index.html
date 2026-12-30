@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASM Safety Register</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237a4a12'/%3E%3C/svg%3E"><meta name="description" content="Offline-first safety inspections for artisanal and small-scale mining sites.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2300508c'/%3E%3C/svg%3E"><meta name="description" content="Offline-first safety inspections for artisanal and small-scale mining sites.">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><h1>ASM Safety Register</h1><p>Inspect small-scale mining sites with no signal, and see which one to go back to first.</p><p id="net" role="status"></p></header>
 <main>
@@ -9,7 +9,7 @@
 <div class="fields"><label>Site name <input name="site" required maxlength="80"></label><label>District <input name="district" maxlength="60"></label>
 <label>Mineral <select name="mineral"><option>Copper</option><option>Gold</option><option>Emerald</option><option>Manganese</option><option>Amethyst</option><option>Other</option></select></label><label>Date <input name="date" type="date" required></label></div>
 <div id="checks"></div><p id="error" role="alert"></p><button>Save inspection</button></form>
-<section><div class="head"><h2>Priority list</h2><div><button type="button" class="quiet" id="sample">Add examples</button> <button type="button" class="quiet" id="export">Export CSV</button></div></div><ul id="list"></ul></section>
+<section><div class="head"><h2>Go back to these first</h2><div><button type="button" class="quiet" id="sample">Add examples</button> <button type="button" class="quiet" id="export">Export CSV</button></div></div><ul id="list"></ul></section>
 </main>
 <footer>Records are stored only in this browser. The checklist and scoring are illustrative and don't replace an official inspection. This is an independent project, not affiliated with any government or UN system.</footer>
 <script type="module" src="src/app.js"></script></body></html>
